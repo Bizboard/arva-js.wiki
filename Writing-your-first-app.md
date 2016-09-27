@@ -1,4 +1,4 @@
-Now that you've <a href="./installation">successfully installed</a> Arva, you've already got the seed project. We'll dissect it for you right here.
+Now that you've [[successfully installed|Installation]] Arva, you've already got the seed project. We'll dissect it for you right here.
 
 
 ```javascript
