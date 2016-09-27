@@ -25,7 +25,7 @@ export class HomeView extends View {
 
 The key difference compared to declaring properties normally is that we're now putting the layout decorators at the end arguments of `@flow.defaultState(stateName, options, ...layoutDecorators)`. 
 
-So far, this View doesn't give us any candy at all, it just looks like more complicated way of defining the layout and it won't animate. But bare with me for a second and look at what we're doing now:
+So far, this View doesn't give us any candy at all, it just looks like more complicated way of defining the layout and it won't animate. But bare with us for a second and look at what we're doing now:
 
 ```javascript
     @flow.defaultState('initial', {}, layout.translate(0, 50, 0), layout.stick.bottom(), layout.size(100, 100))
