@@ -70,8 +70,12 @@ export class App extends ArvaApp {
 document.addEventListener('deviceready', App.initialize.bind(App));
 ```
 
-If you won't be using Firebase or any external data, you can just omit the defaultDataSource out of the app. Basically there are three stages of the initialization: 
+If you won't be using Firebase or any external data, you can just omit the defaultDataSource out of the app. 
 
-  * `initialize`: before any other initialization is done besides waiting for the device to be ready. 
-  * `loaded`: When the `Router`, controllers, and Famous context are all setup
-  * `done`: After the controller has fired and the app is running
+There are three stages of app initialization: 
+
+  * `initialize`: Before any other initialization is done besides waiting for the DOM to be ready. 
+  * `loaded`: When the `Router`, controllers, and Famous context are all set up.
+  * `done`: After the controller has fired and the app is running.
+
+After each of these stages, their respectively named method is called. This gives us the opportunity to modify the app's startup behaviour.
