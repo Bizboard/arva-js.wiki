@@ -1,0 +1,3 @@
+Our <a href="https://github.com/Bizboard/arva-ds/blob/master/src/datasources/FirebaseDataSource.js">FirebaseDataSource</a> should be quite straightforward. We followed the design of Firebase in creating our DataSource base class, so most methods are translated 1:1.
+
+This will most likely be the DataSource of choice for normal Web/Mobile/SmartTV apps, and it is the DataSource used by default in the <a href="https://github.com/Bizboard/arva-seed">Arva Seed</a> project.
