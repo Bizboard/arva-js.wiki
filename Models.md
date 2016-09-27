@@ -1,113 +1,88 @@
-Models are one of the areas where Arva really shines. It's super easy to create models with two-way data binding to a realtime data source. Have a look for yourself:
+[[Models]] are even cooler if you use them in combination with the <a href="https://github.com/Bizboard/arva-ds/blob/master/src/core/PrioritisedArray.js">PrioritisedArray</a>. We'll go over some of the cool things you can do with this class.
 
-## Defining a new model
-When creating a new model, we only have to extend the Model class and define which fields our model should contain.
-
-The model will automagically create a handler that is fired when the model's properties are changed in code, hook the model up to the DataSource you want to use, and synchronise all changes between the two. Isn't that cool?
-
-Let's create a simple model for a Monkey:
-
+##Creating a model array
+Creating a new array is as simple as extending the PrioritisedArray, and in your constructor call the super constructor with the type of model you want populated:
 ```javascript
-import {Model}              from 'arva-js/core/Model.js';
+import {PrioritisedArray}   from 'arva-js/data/PrioritisedArray.js';
+import {Monkey}               from './Monkey.js';
 
-export class Monkey extends Model {
-    get character() {}
-    get tailLength() {}
-    get currentMood() {}
-}
-```
-
-Upon construction, all getters defined in our Monkey class are replaced with getter/setter properties, and connected to the change handlers. The Model will automatically deduce the path to your Monkey on the remote DataSource to be '/Monkeys', if you don't pass a path specifically yourself. It does this by appending 's' to the model's class name, which works fine in most cases.
-
-## Specifying a path
-Don't like your Monkey being stored under /Monkeys? That's fine. Let's see how to save our monkey under /TinyGorillas instead.
-
-```javascript
-import {Model}              from 'arva-js/core/Model.js';
-
-export class Monkey extends Model {
-    get character() {}
-    get tailLength() {}
-    get currentMood() {}
-    constructor(id, data, options) {
-        super(id, data, {...options, path: '/TinyGorillas'});
+export class Monkeys extends PrioritisedArray {
+    constructor() {
+        super(Monkey);
     }
 }
 ```
+This will point to /Monkeys (the name of the array model) on the remote DataSource. If you want to use a custom path, you can pass in a DataSource with the custom path set as a second parameter to the super constructor of the PrioritisedArray.
 
-## Instantiating a model
-You can create model instances everywhere, but a proper workflow will probably have you construct them in your Controllers. We'll show you how:
-
+##Listening for new models in an array
+If you want to be notified of new models being created at the path in the remote DataSource we're subscribed to, you can subscribe to the 'child_added' event emitted by the array:
 ```javascript
-import {Controller}                 from 'arva-js/core/Controller.js';
+import {Monkeys}             from './Monkeys.js';
 
-export class MonkeyController extends Controller {
-    constructor(){
-        this.monkey = new Monkey('Caesar');
+let monkeys = new Monkeys();
+monkeys.on('child_added', (monkey) => {
+    console.log(`A new monkey appeared! His mood is ${monkey.currentMood}`);
+});
+```
+Other events are:
+* ready: the DataSource has finished loading all currently available data.
+* value: every time a child is added, changed, moved, or removed, returns the entire array.
+* child_changed: a child was changed.
+* child_moved: a child was moved.
+* child_removed: a child was removed.
+
+##Iterating over all items currently in the array
+Since the PrioritisedArray extends the plain JavaScript Array object, we can use the ES6 array iterator in a 'for of' loop like this:
+```javascript
+import {Monkeys}             from './Monkeys.js';
+
+let monkeys = new Monkeys();
+monkeys.on('ready', () => {
+    for(let monkey of monkeys) {
+        console.log(`Found a monkey: its mood is ${monkey.currentMood}`);
     }
-}
-```
-
-This will create a new Monkey object that points to the remote DataSource at /TinyGorillas/Caesar. 
-
-All changes you do locally are reflected on the remote DataSource in real-time:
-
-```javascript
-import {Controller}                 from 'arva-js/core/Controller.js';
-
-export class MonkeyController extends Controller {
-
-    constructor(){
-        this.monkey = new Monkey('Caesar');
-        this.monkey.currentMood = 'world domination';
-    }
-}
-```
-It won't start synchronising from the DataSource to local until you tell it you want to, to ensure performance. Let's see how we add an event listener for every time that the model is updated remotely:
-
-```javascript
-import {Controller}                 from 'arva-js/core/Controller.js';
-
-export class MonkeyController extends Controller {
-
-    constructor(){
-        this.monkey = new Monkey('Caesar');
-        this.monkey.on('value', () => {
-            console.log(`Caesar's mood changed to: ${this.monkey.currentMood}`);
-        });
-    }
-}
-```
-
-Subscribing to the 'value' event will automatically start synchronisation from the DataSource to the local model.
-
-## Multiple changes
-If you change a bunch of fields after each other, each of them will trigger a push to the DataSource individually. For example, this will trigger three seperate synchronisation pushes:
-
-```javascript
-monkey.tailLength = 100;
-monkey.character = 'evil';
-monkey.currentMood = 'world domination';
-```
-
-Usually we don't want that, because everyone listening to this model will receive a bunch of updated events, and that is bad for UX.
-
-You can use the Model's transaction() method to execute multiple changes, and only trigger one push to the DataSource at the end. You pass it a function to execute, and it will update to the DataSource itself afterwards:
-
-```javascript
-monkey.transaction(() => {
-    monkey.tailLength = 100;
-    monkey.character = 'evil';
-    monkey.currentMood = 'world domination';
 });
 ```
 
-This will only generate a single push. That's better.
+##Adding a new model to the array
+There are two ways of adding a new model to our array, both of which result in a new model instance being added to the local array and the remote DataSource
 
-## Moving beyond basics
+## Adding a new model instance
+```javascript
+import {Monkey}              from './Monkey.js';
+import {Monkeys}             from './Monkeys.js';
 
-### Arrays of models
-Models start becoming cool when you can manipulate a bunch of them. Our <a href="./array">PrioritisedArray</a> allows you to subscribe to a list of monkeys. That way you can track how many of them are planning world domination all at once. Cool, right?
+let monkeys = new Monkeys();
+let monkey = monkeys.add(new Monkey()); /* Returns the monkey instance passed to it */
 
-### Two-way data bound ScrollViews
-With our <a href="./databoundscrollview">DataBoundScrollView</a>, you can hook up a PrioritisedArray to a ScrollView super easily. Pass in the array, and define the renderable used to display each model. Simple as that, you have a scrollable view hooked up to your DataSource. It automatically handles new models, changed models, moved models, and removed models, and syncs the UI with them accordingly. In real-time.
+/* Optionally, we now modify the monkey's properties */
+monkey.currentMood = 'peaceful negotiations';
+```
+
+## Adding plain properties
+```javascript
+import {Monkey}              from './Monkey.js';
+import {Monkeys}             from './Monkeys.js';
+
+let monkeys = new Monkeys();
+monkeys.add({
+     currentMood: 'peaceful negotiations'
+});
+```
+The PrioritsedArray uses the plain object we passed in as base data to construct a new Monkey instance with. This will add a new Monkey object to the array with the given properties already set.
+
+##Removing a model from the array
+To remove a model from the array, simply call remove() on the model. This will remove it from the remote DataSource, which will be reflected in the local array:
+```javascript
+import {Monkeys}             from './Monkeys.js';
+
+let monkeys = new Monkeys();
+monkeys.on('ready', () => {
+    if(monkeys.length >= 1) {
+        monkeys[0].remove();
+    }
+});
+```
+
+##Two-way data binding model arrays to UI
+You can create a scrollable view synchronised with a model array super easily with the <a href="https://github.com/Bizboard/arva-js/blob/master/src/components/DataBoundScrollView.js">DataBoundScrollView</a>. Find out more [[in its docs||DataBoundScrollView]].
