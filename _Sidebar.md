@@ -1,5 +1,4 @@
 * Getting Started
-  - [[Arva in a nutshell|Home]]
   - [[Installation]]
   - [[Writing your first Arva app]]
 * Core Concepts
