@@ -1,8 +1,8 @@
 [![Join the chat at https://gitter.im/Bizboard/arva-js](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/Bizboard/arva-js?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) [![Dependency Status](http://img.shields.io/gemnasium/Bizboard/arva-js.svg)](https://gemnasium.com/Bizboard/arva-js)
 
-Arva is an MV* framework for cross-platform applications that provides a
+Arva is an ES6/7 MV* framework for cross-platform applications that provides a
 remarkable development experience. You'll be able to code faster, write
-more robust and manageable code, engaging in UX quality.
+more robust and manageable code, and you'll be able to easily build views that scale on a large number of device resolutions.
 
 ## Why Arva?
 
@@ -18,3 +18,6 @@ and maintainable.*
 * **[[Controllers]]** *Manage the control flow and business logic of your application.*
 * **[[Views]]** *Define the way your app looks, separating UI definition from logic.*
 * **[[Models]]** *Take care of two-way realtime data binding.*
+
+## License
+[NPOSL-3.0](https://opensource.org/licenses/NPOSL-3.0) - A variant of the Open Software License 3.0, this license requires that the organization using it is a non-profit and that no revenue is generated from sale of the software.
