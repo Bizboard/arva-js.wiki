@@ -21,3 +21,5 @@ and maintainable.*
 
 ## License
 [NPOSL-3.0](https://opensource.org/licenses/NPOSL-3.0) - A variant of the Open Software License 3.0, this license requires that the organization using it is a non-profit and that no revenue is generated from sale of the software.
+
+Other licenses are available upon request, contact info@bizboard.nl for more information.
