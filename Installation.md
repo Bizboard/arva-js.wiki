@@ -1,0 +1,17 @@
+The easiest way to get started quickly is by cloning the Arva Seed
+project. This project contains all the necessary components and default
+settings to build a hello world application across multiple platforms.
+
+```bash
+npm install -g cordova
+git clone git@github.com:Bizboard/arva-seed.git
+cd arva-seed
+npm install
+jspm install
+```
+
+>If you're using WebStorm, now would be a good time to dive into your preferences and set your JavaScript version to ECMAScript 6.
+
+
+## On we go!
+Excited? You should be! Let's move on to [[Writing your first Arva app]].
