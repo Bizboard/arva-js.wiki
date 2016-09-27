@@ -1,5 +1,4 @@
-The easiest way to get started quickly is by cloning the Arva Seed
-project. This project contains all the necessary components and default
+The easiest way to get started quickly is by cloning the <a href="https://github.com/Bizboard/arva-seed">Arva Seed</a> project. This project contains all the necessary components and default
 settings to build a hello world application across multiple platforms.
 
 ```bash
