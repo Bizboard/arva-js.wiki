@@ -59,7 +59,7 @@ So far, this View doesn't give us any candy at all, it just looks like more comp
 ## View states
 The state of a view consists of multiple states of its renderables. Let's create some text that shows up when the button finished animating to it's bigger state.
 
-```
+```javascript
     @flow.defaultState('hidden', {}, 
         layout.opacity(0), 
         layout.size(~300, ~30), 
@@ -71,7 +71,7 @@ The state of a view consists of multiple states of its renderables. Let's create
 
 This text should now show after the button is covering the entire screen size. We'll do that by defining view states:
 
-```
+```javascript
 @flow.viewStates({
     enabled: [{button: 'big'}, {text: 'shown'}],
     passive: [{button: 'initial', text: 'hidden'}]
@@ -81,7 +81,7 @@ export class HomeView extends View {
 ```
 Instead of calling `this.setRenderableFlowState` in the events of the `button`, we now call `this.setViewFlowState`, like this:
 
-```
+```javascript
     @flow.defaultState('initial', {},
         layout.translate(0, 50, 0),
         layout.stick.bottom(),
@@ -115,7 +115,7 @@ This now grows the button and afterwards shows the text. When the background is 
 ## Beyond states
 Flow doesn't have to be limited to states. We can use `this.decorateRenderable(...)` at runtime to animate to any other state. Let's add more chaos.
 
-```
+```javascript
     @flow.defaultState('hidden', {}, 
         layout.opacity(0), 
         layout.size(~300, ~30), 
