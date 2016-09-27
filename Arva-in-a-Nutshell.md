@@ -16,7 +16,7 @@ and maintainable.*
 
 * **[[App]]** *The entry point of your application, defining the controllers and their routes.*
 * **[[Controllers]]** *Manage the control flow and business logic of your application.*
-* **[[Views]]** *Define the way your app looks, separating UI definition from logic.*
+* **[[Views]]** *Define the way your app looks, feels, and interacts.*
 * **[[Models]]** *Take care of two-way realtime data binding.*
 
 ## License
