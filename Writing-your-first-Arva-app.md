@@ -76,12 +76,14 @@ import {Controller}                 from 'arva-js/core/Controller.js';
 import {HomeView}                   from '../views/HomeView.js';
 
 export class HomeController extends Controller {
+
     Index(){
         if(!this.homeView) {
             this.homeView = new HomeView({welcomeName: 'world'});
         }
         return this.homeView;
     }
+
 }
 ```
 
@@ -95,6 +97,7 @@ import {View}               from 'arva-js/core/View.js';
 import {layout, event}      from 'arva-js/layout/Decorators.js';
 
 export class HomeView extends View {
+
     @layout.size(~100, ~25)
     @layout.stick.center()
     message = new Surface({content: `Hello ${this.options.welcomeName}`});
