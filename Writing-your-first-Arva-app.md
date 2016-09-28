@@ -66,3 +66,5 @@ export class App extends ArvaApp {
 
 document.addEventListener('deviceready', App.initialize.bind(App));
 ```
+
+### 2. HomeController.js ###
