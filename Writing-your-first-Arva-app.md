@@ -68,7 +68,7 @@ document.addEventListener('deviceready', App.initialize.bind(App));
 ```
 
 ### 2. HomeController.js ###
-```
+```javascript
 import {Controller}                 from 'arva-js/core/Controller.js';
 import {HomeView}                   from '../views/HomeView.js';
 
@@ -83,7 +83,7 @@ export class HomeController extends Controller {
 ```
 
 ### 3. HomeView.js ###
-```
+```javascript
 import Surface              from 'famous/core/Surface.js';
 import {View}               from 'arva-js/core/View.js';
 import {layout, event}      from 'arva-js/layout/Decorators.js';
