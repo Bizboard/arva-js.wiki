@@ -86,6 +86,9 @@ export class HomeController extends Controller {
 ```
 
 ### 3. HomeView.js ###
+The view we used in our HomeController is already present in _/src/views/HomeView.js_. This is where the visual components of the app can be added.
+
+
 ```javascript
 import Surface              from 'famous/core/Surface.js';
 import {View}               from 'arva-js/core/View.js';
