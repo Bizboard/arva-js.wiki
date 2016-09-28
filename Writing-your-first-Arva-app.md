@@ -1,4 +1,7 @@
-Now that you've [[successfully installed|Installation]] Arva, you've already got the seed project. In _src/App.js_ you'll find the entry point to your freshly cloned app. Its inner workings are elaborated by inline comments:
+Now that you've [[successfully installed|Installation]] Arva, you've already got the seed project.
+
+### 1. App.js ###
+In _src/App.js_ you'll find the entry point to your freshly cloned app. Its inner workings are elaborated by inline comments:
 
 
 ```javascript
