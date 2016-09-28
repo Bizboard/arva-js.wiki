@@ -110,6 +110,7 @@ In order to transpile all our neat ES6 code to browser-understandable ES5 code w
 
 Now that you've finished building your first app, it's time to see how it looks like. Open _/www/index.html_ in your browser and behold your very first Arva application!
 
+This is what _index.html_ looks like:
 ```html
 <!DOCTYPE html>
 <html>
