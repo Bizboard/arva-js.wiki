@@ -68,7 +68,7 @@ document.addEventListener('deviceready', App.initialize.bind(App));
 ```
 
 ### 2. HomeController.js ###
-In our App class we imported a HomeController, and made it the default controller called by the Router if no route is present. This controller is already present in _/src/controllers/HomeController.js_ and shows how easy it is to set up logic in Arva apps.
+In our App class we imported a HomeController, and made it the default controller called by the Router if no route is present. This controller was already created in _/src/controllers/HomeController.js_ and shows how easy it is to set up logic in Arva apps.
 
 
 ```javascript
