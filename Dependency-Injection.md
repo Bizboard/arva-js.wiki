@@ -1,0 +1,49 @@
+Dependency Injection used in Arva is not at all about package dependencies, but about being able to maintain the same instance the same type of object in different part of the app. We use a forked version of Angular's [di.js](https://github.com/angular/di.js/).
+
+This means that if two parts of the app uses the same data, it won't make two requests to the database on the server.
+
+Starting out with an easy peasy example:
+
+```
+import {View}        from 'arva-js/core/View.js';
+import {Injection}   from 'arva-js/utils/Injection.js';
+import {Tweets}      from './path/to/Tweets.js';
+
+class NewsFeedView extends View{
+     allTweets = Injection.get(Tweets, {orderBy: 'timestamp'});
+...
+}
+
+```
+
+The statement above is essentially equivalent of doing `allTweets = new Tweets({orderBy: 'timestamp'})`. The difference is that next time the same thing is requested, this will return the same instance of the object.
+
+
+```
+
+//First time, object is created
+let allTweets = Injection.get(Tweets, {orderBy: 'timestamp'});
+//Second time, object is reused!
+let anotherSetOfTweets = Injection.get(Tweets, {orderBy: 'timestamp'});
+
+```
+
+Heading on to a more pragmatic example, lets say that when viewing an individual tweet we want to get listen for added tweets, so that we can update the notification badges:.
+
+```
+
+class NewsFeedView extends View{
+     allTweets = Injection.get(Tweets, {orderBy: 'timestamp'});
+     //Display all the tweets here
+}
+
+class TweetView extends View{
+     allTweets = Injection.get(Tweets, {orderBy: 'timestamp'});
+     //Logic for updating notification badges when a new tweet has been added
+}
+
+
+```
+
+
+  o) Explain how to use Injection.get and @provide
