@@ -1,7 +1,7 @@
 Now that you've [[successfully installed|Installation]] Arva, you've already got the seed project, which is your starting point for building a new app. Let's have a look at the main components of an Arva seed project.
 
 ### 1. App.js ###
-In _src/App.js_ you'll find the entry point to your freshly cloned app. This class is the basis of our App. We initialise and instantiate our controllers here, and hook them up to the Router that handles automatically switching between controllers when the page URL changes. The inner workings of App.js are elaborated by inline comments:
+In _src/App.js_ you'll find the entry point to your freshly cloned app. This class is the basis of our App. We instantiate our controllers here, and hook them up to the Router that automatically handles switching between controllers when the page URL changes. The inner workings of App.js are elaborated by inline comments:
 
 
 ```javascript
