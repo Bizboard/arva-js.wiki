@@ -64,7 +64,8 @@ import {Tweets}         from './path/to/Tweets.js';
 @provide(Tweets)
 function processTweets() {
      let tweets = new Tweets({orderBy: 'timestamp', limitToFirst: 100})
-     tweets = tweets.filter((tweet) => !tweet.text.toLowerCase().includes('gosh darnit')));
+     tweets = tweets.filter((tweet) => 
+         !tweet.text.toLowerCase().includes('gosh darnit')));
      return tweets;
 }
 
