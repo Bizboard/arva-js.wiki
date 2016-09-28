@@ -107,4 +107,5 @@ export class HomeView extends View {
 
 ### 4. Building and previewing ###
 In order to transpile all our neat ES6 code to browser-understandable ES5 code we need to execute `npm run build` in the base Arva seed folder. The transpiled code will be saved in _/www/bundle.js_.
+
 Now that you've finished building your first app, it's time to see how it looks like. Open _/www/index.html_ in your browser and behold your very first Arva application!
