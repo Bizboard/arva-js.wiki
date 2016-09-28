@@ -23,11 +23,15 @@ The statement above is essentially equivalent of doing `allTweets = new Tweets({
 
 //First time, object is created
 let allTweets = Injection.get(Tweets, {orderBy: 'timestamp'});
+
 //Second time, object is reused!
 let someOtherTweets = Injection.get(Tweets, {orderBy: 'timestamp'});
+
 console.log(allTweets === someOtherTweets); // True
+
 //A new object is created here since arguments differ from last time.
 let anotherSetOfTweets = Injection.get(Tweets, {orderBy: 'userId'});
+
 console.log(allTweets === anotherSetOfTweets); // False
 
 ```
@@ -63,7 +67,6 @@ function processTweets() {
 }
 
 provide(Tweets)(processTweets);
-
 
 //Will use processTweets
 let myTweets = Injection.get(Tweets);
