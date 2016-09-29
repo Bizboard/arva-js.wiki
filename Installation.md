@@ -2,7 +2,7 @@
 * General understanding of Javascript Package Managers, including NPM and JSPM
 * Basic understanding of Famo.us, documentation can be found here: http://famo.us/docs/
 * Basic understanding of Famous-flex, documentation can be found here: https://github.com/ijzerenhein/famous-flex/
-* Basic understanding of the ES6 (ES2015) semantics
+* Basic understanding of Javascript and the ES6/7 (ES2015) semantics
 
 #Installation
 The easiest way to get started quickly is by cloning the <a href="https://github.com/Bizboard/arva-seed">Arva Seed</a> project. This project contains all the necessary components and default
