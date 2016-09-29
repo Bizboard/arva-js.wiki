@@ -9,7 +9,7 @@ settings to build a hello world application across multiple platforms.
 
 ```bash
 npm install -g cordova
-git clone git@github.com:Bizboard/arva-seed.git
+git clone https://github.com/Bizboard/arva-seed.git
 cd arva-seed
 npm install
 jspm install
