@@ -23,4 +23,4 @@
 * Roadmap
   * [[Future plans]]
 * Further reading
-- [API reference](http://bizboard.github.io/arva-js/)
+  - [API reference](http://bizboard.github.io/arva-js/)
