@@ -1,6 +1,5 @@
 * Getting Started
   - [[Installation]]
-  - [API reference](http://bizboard.github.io/arva-js/)
   - [[Writing your first Arva app]]
 * Core Concepts
   * [[App]]
@@ -23,3 +22,5 @@
   * [[Common pitfalls]]
 * Roadmap
   * [[Future plans]]
+* Further reading
+- [API reference](http://bizboard.github.io/arva-js/)
