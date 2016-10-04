@@ -1,4 +1,4 @@
-We're not talking about package dependencies here. Dependency Injection in Arva is about being able to maintain the same instance the same type of object in different part of the app. We use a forked version of Angular's [di.js](https://github.com/angular/di.js/).
+We're not talking about package dependencies here. Dependency Injection in Arva is about being able to maintain the same instance of the same type of object in different part of the app. We use a forked version of Angular's [di.js](https://github.com/angular/di.js/).
 
 This means that if two parts of the app uses the same data, it won't make two requests to the database on the server.
 
