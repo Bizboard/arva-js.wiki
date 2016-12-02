@@ -17,7 +17,7 @@ On top of what FlexScrollView offers, the following options are provided:
 * **placeholderTemplate**: [Optional] a function that returns any Famous renderable. This renderable will be shown when there are no items (left) in the `PrioritsedArray`.
 * **dataFilter**: [Optional] Filter what data is relevant to the view. Should be a function taking as an argument a model and from there returning a boolean.
 * **ensureVisible**: [Optional] Function with a model as an argument, returning `true` if a new item should be forced to be visible by scrolling to it when being added. 
-* **scrollToNewChild**: [Optional] Boolean indicating whether we should automatically scroll to newly added items. Defaults to `false`.
+* **chatScrolling**: [Optional] Boolean indicating whether we should automatically scroll to newly added items, but only when the user was already at the bottom before the addition. Defaults to `false`.
 * **orderBy**: [Optional] A function specifying the order of the renderables. Takes two arguments `model1, model2`, and returns a boolean which is `true` if `model1` should go before `model2`, and `false` otherwise.
 * **throttleDelay**: [Optional] a Number stating how long the delay between adding children to the `DataBoundScrollView` should be, in milliseconds. Default `0`. Adding a delay of around 50ms causes the scrollView to load the items more naturally. No delay at all might load items at once, which may not be the look and feel you're after.
 
