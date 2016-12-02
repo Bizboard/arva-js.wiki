@@ -61,7 +61,7 @@ For some characteristic views, you might not feel like constantly reinventing th
 ```javascript
 export class ViewWithTopBar extends View {
     /* Dock to the top with a 44px height */
-    @layout.dock('top', 44)
+    @layout.dock.top(44)
     /* Define an animation on creation */
     @layout.animate({
         animation: AnimationController.Animation.Slide.Down,
@@ -86,7 +86,7 @@ To listen for HTML events, the common `on`, `off`, and `once` are readily availa
 
 ```javascript
     @layout.size(300, 25)
-    @layout.place('center')
+    @layout.stick.center()
     /* Listen to click events from this renderable */
     @event.on('click', function(){ this.showRenderable('answer'); })
     message = new Surface({
@@ -105,7 +105,7 @@ To listen for HTML events, the common `on`, `off`, and `once` are readily availa
         animation: AnimationController.Animation.Slide.Left,
         transition: {duration: 500}
     })
-    @layout.place('center')
+    @layout.stick.center()
     answer = new Surface({content: 'Yes?', properties: {textAlign: 'center'}}); 
 ```
 
@@ -123,7 +123,7 @@ import {layout, event}   from 'arva-js/layout/decorators.js';
 
 export class ViewWithTopBar extends View {
     /* Dock to the top with a 44px height */
-    @layout.dock('top', 44)
+    @layout.dock.top(44)
     /* Place it in the midddle of the view */
     /* Define an animation on creation */
     @layout.animate({
@@ -144,7 +144,7 @@ export class HomeView extends ViewWithTopBar {
     /* The size of this surface is 300x25 px */
     @layout.size(300, 25)
     /* Place it in the midddle of the view */
-    @layout.place('center')
+    @layout.stick.center()
     /* Define an animation on creation */
     @layout.animate({
         waitFor: 'topBar',
@@ -167,7 +167,7 @@ export class HomeView extends ViewWithTopBar {
     /* Translate the element in z space to the back */
     @layout.translate(0, 0, -10)
     /* Make the element cover the entire space */
-    @layout.fullscreen
+    @layout.fullSize()
     /* Definition of the element */
     background = new Surface({properties: {backgroundColor: 'aliceblue'}});
 
@@ -181,7 +181,7 @@ export class HomeView extends ViewWithTopBar {
         animation: AnimationController.Animation.Slide.Left,
         transition: {duration: 500}
     })
-    @layout.place('center')
+    @layout.stick.center()
     answer = new Surface({content: 'Yes?', properties: {textAlign: 'center'}});
 
 }
