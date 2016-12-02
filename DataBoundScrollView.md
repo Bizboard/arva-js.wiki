@@ -30,7 +30,7 @@ On top of what FlexScrollView offers, the following options are provided:
 The following example view will display a full-page scrollable view with the moods of all our monkeys:
 ```javascript
 export class DataView extends View {
-    @layout.fullscreen
+    @layout.fullSize()
     scrollView = new DataBoundScrollView({
     layout: CollectionLayout,
     layoutOptions: {
