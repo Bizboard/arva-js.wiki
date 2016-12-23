@@ -107,7 +107,7 @@ This will only generate a single push. That's better.
 ## Moving beyond basics
 
 ### Arrays of models
-Models start becoming cool when you can manipulate a bunch of them. Our <a href="./array">PrioritisedArray</a> allows you to subscribe to a list of monkeys. That way you can track how many of them are planning world domination all at once. Cool, right?
+Models start becoming cool when you can manipulate a bunch of them. Our [[PrioritisedArray|Model-arrays]] allows you to subscribe to a list of monkeys. That way you can track how many of them are planning world domination all at once. Cool, right?
 
 ### Two-way data bound ScrollViews
 With our <a href="./databoundscrollview">DataBoundScrollView</a>, you can hook up a PrioritisedArray to a ScrollView super easily. Pass in the array, and define the renderable used to display each model. Simple as that, you have a scrollable view hooked up to your DataSource. It automatically handles new models, changed models, moved models, and removed models, and syncs the UI with them accordingly. In real-time.
