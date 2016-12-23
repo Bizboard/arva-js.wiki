@@ -27,7 +27,7 @@ export class HomeView extends View {
     /* The size of this surface is 300x25 px */
     @layout.size(300, 25)
     /* Place it in the midddle of the view */
-    @layout.place.center()
+    @layout.stick.center()
     /* Define an animation on creation */
     @layout.animate({
         animation: AnimationController.Animation.FadedZoom,
