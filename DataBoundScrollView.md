@@ -1,6 +1,6 @@
 The <a href="https://github.com/Bizboard/arva-js/blob/master/src/components/DataBoundScrollView.js">DataBoundScrollView</a> is a beast that displays real-time data with built-in animations powered by [famous-flex](https://github.com/IjzerenHein/famous-flex/).
 
-It allows you to pass in a [[PrioritisedArray]] and a renderable constructor, and it will automagically synchronise the UI with the models in the array in real-time. Additions, changes, moves, and removals are immediately reflected in the UI. All beautifully animated, courtesy of famous-flex.
+It allows you to pass in a [[PrioritisedArray|Model-arrays]] and a renderable constructor, and it will automagically synchronise the UI with the models in the array in real-time. Additions, changes, moves, and removals are immediately reflected in the UI. All beautifully animated, courtesy of famous-flex.
 
 We'll go over some of its features here.
 
