@@ -21,6 +21,7 @@
 * Troubleshooting
   * [[Common pitfalls]]
 * Roadmap
+  * [[Release notes]]
   * [[Future plans]]
 * Further reading
   - [API reference](http://bizboard.github.io/arva-js/)
